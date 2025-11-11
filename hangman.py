@@ -60,6 +60,7 @@ def play(secret_word: str):
     print("Welcome to Hangman!")
 
     while True:
+        print(HANGMAN_PICS[wrong_guesses])
         # aktueller Wortzustand
         display = "".join(
             letter if letter in guessed_letters else "_"
@@ -99,5 +100,6 @@ def play(secret_word: str):
 
 
 if __name__ == "__main__":
-    # Für den Start: Wort hier hart codieren
-    play("python")
+    word = input("Enter the word to guess (no one else should see this): ")
+    play(word.strip())
+
